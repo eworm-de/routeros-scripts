@@ -71,6 +71,7 @@
   144="Split and reworked 'mode-button' for compatibility with RouterOS 7.24, configuration was updated automatically.";
   145="Split and reworked 'hotspot-to-wpa' for compatibility with RouterOS 7.24, configuration was updated automatically.";
   146="Added support to send notifications via Signalgrid (signalgrid.co).";
+  147="Enhanced 'mod/bridge-port-to' and 'mod/bridge-port-vlan' with support for acting after interface down time.";
 };
 
 # Migration steps to be applied on script updates
