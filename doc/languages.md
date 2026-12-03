@@ -355,6 +355,15 @@ locale validation (including `pcm`), and 12 Python checks passed. All temporary
 test globals, files, scripts and schedulers were removed. Native linguistic
 review remains pending for the new assisted translations.
 
+The December 3 upstream sync incorporates `be3fa90e`, retaining the HTTP/2 DoH
+check and fallback in `netwatch-dns` (now requiring RouterOS 7.24), lease-only
+Hotspot cleanup, and version hints in the partition-copy prompt. Both updated
+messages include their new parameters in all 15 locales. Twelve Python checks,
+generated-artifact and whitespace checks passed; both Hotspot variants were
+regenerated and per-locale RouterOS fixtures generated successfully. Native
+validation of this sync remains pending because the previous test VM was
+unreachable. Earlier VM results above apply to the earlier revision.
+
 The minimum supported version (7.22), hardware sensor paths, and persistence
 across an actual reboot still need validation. Clearing the translation globals
 and loading from a compatible on-device cache was tested.

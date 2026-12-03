@@ -7,10 +7,10 @@
     "backup-partition.unavailable": "ডিভাইসে কোনো ফলব্যাক পার্টিশন নেই।",
     "backup-partition.inactive": "সক্রিয় পার্টিশন থেকে ডিভাইস চলছে না।",
     "backup-partition.fallback.missing": "'{name}' নামে কোনো নিষ্ক্রিয় পার্টিশন নেই।",
-    "backup-partition.prompt": "পার্টিশনের বিভিন্ন RouterOS সংস্করণ রয়েছে। '{name}'-এ কপি করবেন? [y/N]",
+    "backup-partition.prompt": "পার্টিশনের বিভিন্ন RouterOS সংস্করণ রয়েছে ({fallback_version} vs. {active_version})। '{name}'-এ কপি করবেন? [y/N]",
     "backup-partition.saved": "'{name}' পার্টিশনে কনফিগারেশন সংরক্ষণ করা হয়েছে।",
     "backup-partition.save.failed": "'{name}' পার্টিশনে কনফিগারেশন সংরক্ষণ করতে ব্যর্থ হয়েছে: {error}",
     "backup-partition.running": "পার্টিশন থেকে চলছে '{name}'!"
   },
-  "schema": "d37495d3faf22763093e64eb8145eb90d29a006fb0503cc939337741dfd80681"
+  "schema": "c86fffd9f47058083a8520770c8ac5d0a76b97483b910cc00315dfd12f907c54"
 }

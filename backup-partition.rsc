@@ -11,7 +11,7 @@
 # https://rsc.eworm.de/doc/backup-partition.md
 
 # BEGIN GENERATED LANGUAGE DATA
-# language, name=backup-partition, schema=d37495d3faf22763093e64eb8145eb90d29a006fb0503cc939337741dfd80681
+# language, name=backup-partition, schema=c86fffd9f47058083a8520770c8ac5d0a76b97483b910cc00315dfd12f907c54
 :global LanguageEnglish;
 :if ([ :typeof $LanguageEnglish ] != "array") do={ :set LanguageEnglish ({}); }
 :set ($LanguageEnglish->"backup-partition.copied") "Copied RouterOS to partition '{name}'.";
@@ -19,7 +19,7 @@
 :set ($LanguageEnglish->"backup-partition.fallback.missing") "There is no inactive partition named '{name}'.";
 :set ($LanguageEnglish->"backup-partition.inactive") "Device is not running from active partition.";
 :set ($LanguageEnglish->"backup-partition.partition") "Running from backup partition, refusing to act.";
-:set ($LanguageEnglish->"backup-partition.prompt") "The partitions have different RouterOS versions. Copy over to '{name}'? [y/N]";
+:set ($LanguageEnglish->"backup-partition.prompt") "The partitions have different RouterOS versions ({fallback_version} vs. {active_version}). Copy over to '{name}'? [y/N]";
 :set ($LanguageEnglish->"backup-partition.running") "Running from partition '{name}'!";
 :set ($LanguageEnglish->"backup-partition.save.failed") "Failed saving configuration to partition '{name}': {error}";
 :set ($LanguageEnglish->"backup-partition.saved") "Saved configuration to partition '{name}'.";
@@ -63,6 +63,10 @@
       :return false;
     }
     :return true;
+  }
+
+  :local VersionFromString do={
+    :return ([ :toarray delimiter=" " $1 ]->1);
   }
 
   :if ([ $ScriptLock $ScriptName ] = false) do={
@@ -115,7 +119,9 @@
       }
 
       :if ([ $ScriptFromTerminal $ScriptName ] = true) do={
-        :put ([ $Translate "backup-partition.prompt" ({ name=($FallbackToVal->"name") }) ]);
+        :put ([ $Translate "backup-partition.prompt" \
+            ({ name=($FallbackToVal->"name"); "fallback_version"=[ $VersionFromString ($FallbackToVal->"version") ]; \
+               "active_version"=[ $VersionFromString ($ActiveRunningVal->"version") ] }) ]);
         :if (([ /terminal/inkey timeout=60 ] % 32) = 25) do={
           :if ([ $CopyTo $ScriptName $FallbackTo ($FallbackToVal->"name") ] = false) do={
             :set PackagesUpdateBackupFailure true;

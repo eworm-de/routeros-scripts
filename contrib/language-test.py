@@ -268,7 +268,8 @@ if args.core:
 if args.catalogs:
     sample = {'identity': 'test-router', 'name': 'test-sensor', 'date': '2026-10-09',
               'percent': 75, 'value': 120, 'error': 'test-error', 'interface': 'lte1',
-              'version': '7.24.5', 'device': 'device\ninfo', 'details': 'details {identity}\nnext line'}
+              'version': '7.24.5', 'fallback_version': '7.23.2', 'active_version': '7.24.5',
+              'server': 'dhcp-test', 'device': 'device\ninfo', 'details': 'details {identity}\nnext line'}
     count = 0
     for path in sorted((root / 'languages/en').glob('*.json')):
         english = load(path)['messages']

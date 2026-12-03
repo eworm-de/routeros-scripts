@@ -7,10 +7,10 @@
     "backup-partition.unavailable": "Perangkat tidak memiliki partisi cadangan.",
     "backup-partition.inactive": "Perangkat tidak berjalan dari partisi aktif.",
     "backup-partition.fallback.missing": "Tidak ada partisi tidak aktif bernama '{name}'.",
-    "backup-partition.prompt": "Partisi memiliki versi RouterOS yang berbeda. Salin ke '{name}'? [y/N]",
+    "backup-partition.prompt": "Partisi memiliki versi RouterOS yang berbeda ({fallback_version} vs. {active_version}). Salin ke '{name}'? [y/N]",
     "backup-partition.saved": "Konfigurasi tersimpan ke partisi '{name}'.",
     "backup-partition.save.failed": "Gagal menyimpan konfigurasi ke partisi '{name}': {error}",
     "backup-partition.running": "Berjalan dari partisi '{name}'!"
   },
-  "schema": "d37495d3faf22763093e64eb8145eb90d29a006fb0503cc939337741dfd80681"
+  "schema": "c86fffd9f47058083a8520770c8ac5d0a76b97483b910cc00315dfd12f907c54"
 }
