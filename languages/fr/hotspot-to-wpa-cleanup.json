@@ -1,0 +1,9 @@
+{
+  "language": "fr",
+  "messages": {
+    "hotspot-to-wpa-cleanup.connected": "Client avec l'adresse MAC {mac} connecté à WPA ({server}), rendant le bail statique.",
+    "hotspot-to-wpa-cleanup.disconnected": "Le client avec l'adresse MAC {mac} ne s'est pas connecté à WPA et a été supprimé de la liste d'accès.",
+    "hotspot-to-wpa-cleanup.expired": "Le client avec l'adresse MAC {mac} n'a pas été vu pour {elapsed}, suppression."
+  },
+  "schema": "2841abe43877e75b5b1be46ee5007ddc68ab355226ecc8a9113a4f2b07001b93"
+}

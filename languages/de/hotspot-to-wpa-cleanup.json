@@ -1,0 +1,9 @@
+{
+  "language": "de",
+  "messages": {
+    "hotspot-to-wpa-cleanup.connected": "Client mit der Mac-Adresse {mac} ist mit WPA ({server}) verbunden, wodurch die Lease statisch wird.",
+    "hotspot-to-wpa-cleanup.disconnected": "Der Client mit der Mac-Adresse {mac} stellte keine Verbindung zu WPA her und wurde aus der Zugriffsliste entfernt.",
+    "hotspot-to-wpa-cleanup.expired": "Der Client mit der Mac-Adresse {mac} wurde für {elapsed} nicht gesehen und entfernt."
+  },
+  "schema": "2841abe43877e75b5b1be46ee5007ddc68ab355226ecc8a9113a4f2b07001b93"
+}

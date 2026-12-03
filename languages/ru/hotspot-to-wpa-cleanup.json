@@ -1,0 +1,9 @@
+{
+  "language": "ru",
+  "messages": {
+    "hotspot-to-wpa-cleanup.connected": "Клиент с mac-адресом {mac}, подключенный к WPA ({server}), делает аренду статической.",
+    "hotspot-to-wpa-cleanup.disconnected": "Клиент с mac-адресом {mac} не подключился к WPA, удалил его из списка доступа.",
+    "hotspot-to-wpa-cleanup.expired": "Клиент с mac-адресом {mac} не был замечен для {elapsed}, удаляем."
+  },
+  "schema": "2841abe43877e75b5b1be46ee5007ddc68ab355226ecc8a9113a4f2b07001b93"
+}

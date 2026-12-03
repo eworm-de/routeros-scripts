@@ -1,0 +1,9 @@
+{
+  "language": "id",
+  "messages": {
+    "hotspot-to-wpa-cleanup.connected": "Klien dengan alamat mac {mac} terhubung ke WPA ({server}), membuat sewa menjadi statis.",
+    "hotspot-to-wpa-cleanup.disconnected": "Klien dengan alamat mac {mac} tidak terhubung ke WPA, dihapus dari daftar akses.",
+    "hotspot-to-wpa-cleanup.expired": "Klien dengan alamat mac {mac} tidak terlihat untuk {elapsed}, menghapus."
+  },
+  "schema": "2841abe43877e75b5b1be46ee5007ddc68ab355226ecc8a9113a4f2b07001b93"
+}

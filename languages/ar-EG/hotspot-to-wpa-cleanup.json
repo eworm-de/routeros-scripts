@@ -1,0 +1,9 @@
+{
+  "language": "ar-EG",
+  "messages": {
+    "hotspot-to-wpa-cleanup.connected": "العميل بعنوان mac {mac} متصل بـ WPA ({server})، مما يجعل الإيجار ثابتًا.",
+    "hotspot-to-wpa-cleanup.disconnected": "لم يتصل العميل بعنوان mac {mac} بـ WPA، مما أدى إلى إزالته من قائمة الوصول.",
+    "hotspot-to-wpa-cleanup.expired": "لم تتم رؤية العميل الذي يحمل عنوان mac {mac} لـ {elapsed}، وتمت إزالته."
+  },
+  "schema": "2841abe43877e75b5b1be46ee5007ddc68ab355226ecc8a9113a4f2b07001b93"
+}

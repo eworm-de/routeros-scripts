@@ -1,0 +1,9 @@
+{
+  "language": "pt-BR",
+  "messages": {
+    "hotspot-to-wpa-cleanup.connected": "O cliente com endereço MAC {mac} conectou-se ao WPA ({server}); tornando a concessão estática.",
+    "hotspot-to-wpa-cleanup.disconnected": "O cliente com endereço MAC {mac} não se conectou ao WPA; removendo da lista de acesso.",
+    "hotspot-to-wpa-cleanup.expired": "O cliente com endereço MAC {mac} não foi visto há {elapsed}; removendo."
+  },
+  "schema": "2841abe43877e75b5b1be46ee5007ddc68ab355226ecc8a9113a4f2b07001b93"
+}

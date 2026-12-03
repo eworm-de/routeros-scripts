@@ -1,0 +1,9 @@
+{
+  "language": "ur",
+  "messages": {
+    "hotspot-to-wpa-cleanup.connected": "میک ایڈریس کے ساتھ کلائنٹ {mac} WPA ({server}) سے منسلک ہے، لیز کو جامد بنا رہا ہے۔",
+    "hotspot-to-wpa-cleanup.disconnected": "میک ایڈریس {mac} والا کلائنٹ رسائی کی فہرست سے ہٹاتے ہوئے WPA سے منسلک نہیں ہوا۔",
+    "hotspot-to-wpa-cleanup.expired": "میک ایڈریس کے ساتھ کلائنٹ {mac} {elapsed} کے لیے نہیں دیکھا گیا، ہٹا رہا ہے۔"
+  },
+  "schema": "2841abe43877e75b5b1be46ee5007ddc68ab355226ecc8a9113a4f2b07001b93"
+}
