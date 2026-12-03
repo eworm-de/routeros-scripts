@@ -133,6 +133,47 @@ if args.network:
     translated.update(load(root / 'languages/pt-BR/fw-addr-lists.json')['messages'])
     tests += ':set LanguageMessages ([:deserialize from=json options=json.no-string-conversion ' + quote(json.dumps(translated, ensure_ascii=False)) + ']);\n'
     tests += ':global NetworkFixtureTest do={\n' + (root / 'tests/language-network.rsc').read_text(encoding='utf-8') + '\n};\n$NetworkFixtureTest;\n'
+    # Execute the upstream-sync branches with device reads/writes replaced.
+    translated = {}
+    for name in ('backup-partition', 'hotspot-to-wpa-cleanup'):
+        feature = (root / (name + ('.template.rsc' if name == 'hotspot-to-wpa-cleanup' else '.rsc'))).read_text(encoding='utf-8')
+        tests += feature[feature.index(BEGIN):feature.index(END) + len(END)] + '\n'
+        translated.update(load(root / 'languages/pt-BR' / (name + '.json'))['messages'])
+    partition = (root / 'backup-partition.rsc').read_text(encoding='utf-8')
+    start = partition.index('  :local VersionFromString do={')
+    version = partition[start:partition.index('\n  }', start) + 4]
+    start = partition.index('        :put ([ $Translate "backup-partition.prompt"')
+    prompt = partition[start:partition.index('\n        :if', start)].replace(':put ', ':return ', 1)
+    tests += ':global SyncPartition do={\n:global Translate;\n' + version + '\n'
+    tests += ':local FallbackToVal { "name"="backup"; "version"="RouterOS 7.23.2 (stable)" };\n'
+    tests += ':local ActiveRunningVal { "version"="RouterOS 7.24.5 (stable)" };\n' + prompt + '\n};\n'
+    cleanup = (root / 'hotspot-to-wpa-cleanup.template.rsc').read_text(encoding='utf-8')
+    start = cleanup.index('  :foreach Lease in=[ /ip/dhcp-server/lease/find where dynamic')
+    cleanup = cleanup[start:cleanup.index('\n  :foreach Client in=', start)]
+    replacements = {
+        '[ /ip/dhcp-server/lease/find where dynamic comment~"^hotspot-to-wpa:" ]': '{ "eligible"; "other-server" }',
+        '[ /ip/dhcp-server/lease/get $Lease ]': '($SyncLeases->$Lease)',
+        '/ip/dhcp-server/lease/make-static $Lease;': ':set SyncMadeStatic ($SyncMadeStatic, $Lease);',
+    }
+    for old, new in replacements.items():
+        if cleanup.count(old) != 1:
+            raise ValueError('Hotspot cleanup fixture no longer matches: ' + old)
+        cleanup = cleanup.replace(old, new)
+    if re.search(r'/[a-z-]+/', cleanup):
+        raise ValueError('Hotspot cleanup fixture still accesses the device')
+    tests += ':global SyncCleanup do={\n:global Translate; :global LogPrint; :global SyncLeases; :global SyncMadeStatic;\n'
+    tests += ':local ScriptName "sync-cleanup"; :local DHCPServers { "wpa-dhcp"=4w };\n' + cleanup + '\n};\n'
+    dns = (root / 'netwatch-dns.rsc').read_text(encoding='utf-8')
+    start = dns.index('        :onerror Err {', dns.index('      :local I 1;'))
+    dns = dns[start:dns.index('\n      } delay=500ms max=6;', start)]
+    def mock_fetch(match):
+        return '[ $SyncFetch ' + quote('http2' if 'http-version=http2' in match[0] else 'default') + ' $Url ]'
+    dns, count = re.subn(r'\[ /tool/fetch .*? as-value \]', mock_fetch, dns, flags=re.S)
+    if count != 2 or '/tool/fetch' in dns:
+        raise ValueError('DoH HTTP/2 fixture no longer matches')
+    tests += ':global SyncDoh do={\n:global SyncFetch; :local Data false; :local Url "https://example.invalid/dns-query";\n' + dns + '\n:return $Data;\n};\n'
+    tests += ':set LanguageMessages ([:deserialize from=json options=json.no-string-conversion ' + quote(json.dumps(translated, ensure_ascii=False)) + ']);\n'
+    tests += ':global SyncFixtureTest do={\n' + (root / 'tests/language-sync.rsc').read_text(encoding='utf-8') + '\n};\n$SyncFixtureTest;\n'
 if args.utilities:
     core = (root / 'global-functions.rsc').read_text(encoding='utf-8')
     for name in ('CharacterMultiply', 'CharacterReplace', 'EitherOr', 'IfThenElse', 'FormatLine', 'NetMask4', 'NetMask6'):

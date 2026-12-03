@@ -170,7 +170,10 @@ filter. Add `--netwatch` to exercise actual Netwatch state transitions with
 simulated hosts, a local notification sink, parent suppression, and invalid
 hooks. Add `--messaging` to exercise SMS grouping and Telegram authorization
 with simulated inboxes, or `--network` for firewall list diagnostics and
-bridge/VLAN DHCP guards with simulated reads. These tests do not send notifications, execute chat
+bridge/VLAN DHCP guards with simulated reads. `--network` also tests partition
+version prompts and lease-only Hotspot cleanup in English and Portuguese, plus
+DoH HTTP/2 success, unsupported-parameter fallback, and propagation of other
+errors. These tests do not send notifications, execute chat
 commands, delete real SMS, or change Netwatch entries:
 
 ```sh
@@ -360,9 +363,15 @@ check and fallback in `netwatch-dns` (now requiring RouterOS 7.24), lease-only
 Hotspot cleanup, and version hints in the partition-copy prompt. Both updated
 messages include their new parameters in all 15 locales. Twelve Python checks,
 generated-artifact and whitespace checks passed; both Hotspot variants were
-regenerated and per-locale RouterOS fixtures generated successfully. Native
-validation of this sync remains pending because the previous test VM was
-unreachable. Earlier VM results above apply to the earlier revision.
+regenerated. On RouterOS 7.24.5 (x86_64 VMware, routeros and wireless), 72 sources
+parsed, all 10,395 rendering and 10,395 native parameter checks passed in
+per-locale batches, and the full behavioral suite passed. Added isolated tests
+cover the partition version hints, eligible/ineligible Hotspot leases and DHCP
+server diagnostics, and HTTP/2 success/fallback/error propagation. Verified
+HTTPS downloads and cache tests passed for all 14 non-English locales. No
+external notifications were sent or network settings changed; temporary test
+state was removed. WiFi-package execution and real partition operations still
+require separate validation.
 
 The minimum supported version (7.22), hardware sensor paths, and persistence
 across an actual reboot still need validation. Clearing the translation globals
