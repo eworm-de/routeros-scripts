@@ -86,6 +86,12 @@
     :while ($Once) do={
       :set Once 0;
 
+      :if ([ :len [ /file/find where type="package" name~"^routeros-" ] ] > 0) do={
+        $LogPrint warning $ScriptName ("Found package file on storage, copy is unavailable.");
+        :set PackagesUpdateBackupFailure true;
+        :exit;
+      }
+
       :if ($FallbackToVal->"version" = "EMPTY") do={
         :if ([ $CopyTo $ScriptName $FallbackTo ($FallbackToVal->"name") ] = false) do={
           :set PackagesUpdateBackupFailure true;
