@@ -31,8 +31,8 @@ Configuration
 
 The configuration goes to ports' comments (`/interface/bridge/port`).
 
-    /interface/bridge/port/add bridge=br-guest comment="default=dhcp-client, alt=br-guest" disabled=yes interface=en1;
-    /interface/bridge/port/add bridge=br-intern comment="default=br-intern, alt=br-guest" interface=en2;
+    /interface/bridge/port/add bridge=br-guest comment="default=dhcp-client, altn=br-guest" disabled=yes interface=en1;
+    /interface/bridge/port/add bridge=br-intern comment="default=br-intern, altn=br-guest" interface=en2;
     /interface/bridge/port/add bridge=br-guest comment="default=br-guest, extra=br-extra" interface=en3;
 
 Also dhcp client can be handled:
@@ -68,10 +68,10 @@ For the three interfaces we get this configuration:
 * Interface `en2` is put in bridge `br-intern`.
 * Interface `en3` is put in bridge `br-guest`.
 
-Running the function `$BridgePortTo` with parameter `alt` applies all
-configuration given with `alt=`:
+Running the function `$BridgePortTo` with parameter `altn` applies all
+configuration given with `altn=`:
 
-    $BridgePortTo alt;
+    $BridgePortTo altn;
 
 * Interface `en1` is put in bridge `br-guest`, dhcp client for the interface is disabled.
 * Interface `en2` is put in bridge `br-guest`.
