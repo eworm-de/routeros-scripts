@@ -215,7 +215,7 @@
   2=":global Identity; :global SendNotification; :global SymbolForNotification; \$SendNotification ([ \$SymbolForNotification \"earth\" ] . \"Hello...\") (\"Hello world, \" . \$Identity . \" calling!\");";
   3="/system/shutdown;";
   4="/system/reboot;";
-  5=":global BridgePortVlan; \$BridgePortVlan alt;";
+  5=":global BridgePortVlan; \$BridgePortVlan altn;";
 # add more here...
 };
 # This led gives visual feedback if type is 'on' or 'off'.
@@ -223,7 +223,7 @@
 
 # Run commands on SMS action.
 :global SmsAction {
-  bridge-port-vlan-alt=":global BridgePortVlan; \$BridgePortVlan alt;";
+  bridge-port-vlan-altn=":global BridgePortVlan; \$BridgePortVlan altn;";
   reboot="/system/reboot;";
   shutdown="/system/shutdown;";
 # add more here...

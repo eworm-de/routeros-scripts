@@ -36,8 +36,8 @@ Using named VLANs you have to add comments in bridge vlan menu:
 
 The configuration goes to ports' comments (`/interface/bridge/port`).
 
-    /interface/bridge/port/add bridge=bridge comment="default=dhcp-client, alt=guest" disabled=yes interface=en1;
-    /interface/bridge/port/add bridge=bridge comment="default=intern, alt=guest, extra=30" interface=en2;
+    /interface/bridge/port/add bridge=bridge comment="default=dhcp-client, altn=guest" disabled=yes interface=en1;
+    /interface/bridge/port/add bridge=bridge comment="default=intern, altn=guest, extra=30" interface=en2;
     /interface/bridge/port/add bridge=bridge comment="default=guest, extra=extra" interface=en3;
 
 Also dhcp client can be handled:
@@ -73,10 +73,10 @@ For the three interfaces we get this configuration:
 * Primary VLAN `intern` (ID `10`) is configured on `en2`.
 * Primary VLAN `guest` (ID `20`) is configured on `en3`.
 
-Running the function `$BridgePortVlan` with parameter `alt` applies all
-configuration given with `alt=`:
+Running the function `$BridgePortVlan` with parameter `altn` applies all
+configuration given with `altn=`:
 
-    $BridgePortVlan alt;
+    $BridgePortVlan altn;
 
 * Primary VLAN `guest` (ID `20`) is configured on `en1`, dhcp client for the interface is disabled.
 * Primary VLAN `guest` (ID `20`) is configured on `en2`.
