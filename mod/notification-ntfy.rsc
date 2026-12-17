@@ -108,7 +108,7 @@
 
   :onerror Err {
     :if ($Server = "ntfy.sh") do={
-      :if ([ $CertificateAvailable "Root YR" "fetch" ] = false) do={
+      :if ([ $CertificateAvailable "Root YE" "fetch" ] = false) do={
         $LogPrint warning $0 ("Downloading required certificate failed.");
         :error false;
       }

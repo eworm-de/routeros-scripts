@@ -28,7 +28,7 @@ DOMAINS_IPV4 = \
 	ipv4.showipv6.de/Root-YR \
 	ipv4.tunnelbroker.net/Starfield-Root-Certificate-Authority-G2 \
 	mkcert.org/Root-YE \
-	ntfy.sh/Root-YR \
+	ntfy.sh/Root-YE \
 	www.dshield.org/GTS-Root-R4 \
 	www.spamhaus.org/GTS-Root-R4
 DOMAINS_IPV6 = \
