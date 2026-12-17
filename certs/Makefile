@@ -10,7 +10,7 @@ DOMAINS_DUAL = \
 	api.macvendors.com/GTS-Root-R4 \
 	api.signalgrid.co/Root-YE \
 	api.telegram.org/Go-Daddy-Root-Certificate-Authority-G2 \
-	cloudflare-dns.com/SSL-com-Root-Certification-Authority-ECC \
+	cloudflare-dns.com/SSL-com-TLS-ECC-Root-CA-2022 \
 	dns.google/GTS-Root-RX \
 	dns.quad9.net/DigiCert-Global-Root-G3 \
 	git.eworm.de/Root-YE \
@@ -21,7 +21,7 @@ DOMAINS_DUAL = \
 	rsc.eworm.de/Root-YE \
 	upgrade.mikrotik.com/Root-YE
 DOMAINS_IPV4 = \
-	1.1.1.1/SSL-com-Root-Certification-Authority-ECC \
+	1.1.1.1/SSL-com-TLS-ECC-Root-CA-2022 \
 	8.8.8.8/GTS-Root-RX \
 	9.9.9.9/DigiCert-Global-Root-G3 \
 	api.mullvad.net/Root-YE \
@@ -32,7 +32,7 @@ DOMAINS_IPV4 = \
 	www.dshield.org/GTS-Root-R4 \
 	www.spamhaus.org/GTS-Root-R4
 DOMAINS_IPV6 = \
-	[2606\:4700\:4700\:\:1111]/SSL-com-Root-Certification-Authority-ECC \
+	[2606\:4700\:4700\:\:1111]/SSL-com-TLS-ECC-Root-CA-2022 \
 	[2001\:4860\:4860\:\:8888]/GTS-Root-RX \
 	[2620\:fe\:\:9]/DigiCert-Global-Root-G3 \
 	ipv6.showipv6.de/Root-YR
