@@ -20,7 +20,8 @@ DOMAINS_DUAL = \
 	ntfy.sh/Root-YE \
 	raw.githubusercontent.com/Root-YR \
 	rsc.eworm.de/Root-YE \
-	upgrade.mikrotik.com/Root-YE
+	upgrade.mikrotik.com/Root-YE \
+	www.dshield.org/GTS-Root-R4
 DOMAINS_IPV4 = \
 	1.1.1.1/SSL-com-TLS-ECC-Root-CA-2022 \
 	8.8.8.8/GTS-Root-RX \
@@ -29,7 +30,6 @@ DOMAINS_IPV4 = \
 	ipv4.showipv6.de/Root-YR \
 	ipv4.tunnelbroker.net/Starfield-Root-Certificate-Authority-G2 \
 	mkcert.org/Root-YE \
-	www.dshield.org/GTS-Root-R4 \
 	www.spamhaus.org/GTS-Root-R4
 DOMAINS_IPV6 = \
 	[2606\:4700\:4700\:\:1111]/SSL-com-TLS-ECC-Root-CA-2022 \
