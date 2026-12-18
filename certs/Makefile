@@ -17,6 +17,7 @@ DOMAINS_DUAL = \
 	gitlab.com/Sectigo-Public-Server-Authentication-Root-R46 \
 	lists.blocklist.de/GTS-Root-R4 \
 	matrix.org/GTS-Root-R4 \
+	ntfy.sh/Root-YE \
 	raw.githubusercontent.com/Root-YR \
 	rsc.eworm.de/Root-YE \
 	upgrade.mikrotik.com/Root-YE
@@ -28,7 +29,6 @@ DOMAINS_IPV4 = \
 	ipv4.showipv6.de/Root-YR \
 	ipv4.tunnelbroker.net/Starfield-Root-Certificate-Authority-G2 \
 	mkcert.org/Root-YE \
-	ntfy.sh/Root-YE \
 	www.dshield.org/GTS-Root-R4 \
 	www.spamhaus.org/GTS-Root-R4
 DOMAINS_IPV6 = \
